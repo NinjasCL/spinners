@@ -8,12 +8,12 @@ En lugar del eterno *Thinking…*, entérate de que la C.A.C.O. acaba de robar l
 
 | Archivo | Verbos | Origen |
 | --- | --- | --- |
-| [`carmen.json`](carmen.json) | 877 | Ingeniería inversa de *Where in the World Is Carmen Sandiego?* (1990), versión española |
+| [`carmen.json`](carmen.json) | 889 | Ingeniería inversa de *Where in the World Is Carmen Sandiego?* (1990), versión española |
 | [`aves.json`](aves.json) | 432 | [Dataset de aves de Chile](https://github.com/NinjasCL/chileanbirds-dataset) de NinjasCL |
 | [`simcity.json`](simcity.json) | 125 | Ingeniería inversa de *SimCity* (SNES, 1991), parche de traducción al español |
 | [`supertennis.json`](supertennis.json) | 158 | Simulación de *Super Tennis* (SNES, 1991) basada en su FAQ |
 
-**Total: 1.592 verbos** en español, listos para copiar y pegar.
+**Total: 1.604 verbos** en español, listos para copiar y pegar.
 
 ### `carmen.json`
 
@@ -25,6 +25,7 @@ Extraído mediante ingeniería inversa del clásico *Where in the World Is Carme
 - Testimonios de testigos sobre las pistas del sospechoso
 - Interrogatorios, órdenes de arresto y capturas de los secuaces
 - Secretos y datos curiosos (*¿Sabías que?*): origen del nombre de Carmen, el Atlas Larousse antipiratería, la versión Enhanced de 1989 y trucos de investigación
+- Hardware MS-DOS de época: ejecutando `carmen.exe` en IBM PC/AT 286, Intel 8086/8088, 512–640 KB de RAM, EGA/CGA/Hercules, disquetes de 5,25" y 3,5", PC Speaker y Tandy 1000
 
 ### `aves.json`
 
@@ -95,6 +96,8 @@ jq -s '.[0] * .[1]' ~/.claude/settings.json aves.json > ~/.claude/settings.json.
 > ¡ORDEN DE ARRESTO GENERADA para Carmen Sandiego! Código Interpol [1, 0, 0, 4, 0, 1] emitido.
 >
 > ¿Sabías que? David Siefkin bautizó a Carmen Sandiego combinando a Carmen Miranda con un perro San Bernardo llamado Carmen
+>
+> Ejecutando C:\CARMEN>carmen.exe en un IBM PC/AT 286 a 12 MHz con 640 KB de RAM bajo MS-DOS 3.30
 
 `aves.json`:
 
