@@ -2,7 +2,7 @@
 
 Colección de verbos de spinner para [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview): las frases que rotan en la terminal mientras Claude (u otro LLM) trabaja en una operación — leyendo archivos, editando código, esperando la respuesta del modelo.
 
-En lugar del eterno *Thinking…*, entérate de que la C.A.C.O. acaba de robar la máscara de Tutankamon, de que se divisó un Cóndor entre Arica y Magallanes, de que Bowser está destruyendo tu ciudad mientras el Dr. Wright te da consejos, o de que Matt acaba de ganar la final sobre la arcilla de Santiago. Todo en español.
+En lugar del eterno *Thinking…*, entérate de que la C.A.C.O. acaba de robar la máscara de Tutankamon, de que se divisó un Cóndor entre Arica y Magallanes, de que Bowser está destruyendo tu ciudad mientras el Dr. Wright te da consejos, de que Matt acaba de ganar la final sobre la arcilla de Santiago, o de que King Watinga acaba de estallar tras 20 golpes de matamoscas. Todo en español.
 
 ## Colecciones
 
@@ -12,8 +12,9 @@ En lugar del eterno *Thinking…*, entérate de que la C.A.C.O. acaba de robar l
 | [`aves.json`](aves.json) | 432 | [Dataset de aves de Chile](https://github.com/NinjasCL/chileanbirds-dataset) de NinjasCL |
 | [`simcity.json`](simcity.json) | 125 | Ingeniería inversa de *SimCity* (SNES, 1991), parche de traducción al español |
 | [`supertennis.json`](supertennis.json) | 158 | Simulación de *Super Tennis* (SNES, 1991) basada en su FAQ |
+| [`mariopaint.json`](mariopaint.json) | 160 | Simulación de *Mario Paint* (SNES, 1992) basada en su FAQ |
 
-**Total: 1.604 verbos** en español, listos para copiar y pegar.
+**Total: 1.764 verbos** en español, listos para copiar y pegar.
 
 ### `carmen.json`
 
@@ -52,6 +53,19 @@ Simulación de un partido de *Super Tennis* (SNES, 1991) basada en el FAQ clási
 - Los 20 personajes jugables y los 43 rivales de 1P vs CPU: del bullet service de Mark y la consistencia de Yuka a Bart, Jose, Minami, Hiroko y Yoko
 - Jugadas de manual: topspin con X, soft hit con A, corner shots alternados, quick serve y spin con L y R
 - Secretos y datos curiosos (*¿Sabías que?*): el código del jugador perfecto, las contraseñas del torneo, el jefe secreto Don J, la escena del edificio que se cae y curiosidades de desarrollo de 1991
+
+### `mariopaint.json`
+
+Simulación de una sesión de *Mario Paint* (SNES, 1992) basada en el FAQ clásico de Brother Reed. Mientras Claude piensa, tú tienes el Super NES Mouse en la mano:
+
+- La pantalla de título interactiva: cada letra de MARIO PAINT con su efecto oculto, la O que explota como bomba y la canción secreta de 19 notas de Kazumi Totaka
+- La mesa de dibujo: 15 colores, 75 patrones, tres plumas, aerógrafo, pincel, plantillas, el Undodog alérgico y los 9 borradores espectaculares de pantalla completa
+- El creador de sellos: la X transparente, un Kirby nacido de una esfera naranja, Luigi saliendo del sombrero de Mario y sellos de texto en inglés y japonés
+- Animation Land: animaciones de 4, 6 o 9 fotogramas, paths de hasta 100 puntos y fondos que interactúan con la animación
+- El compositor musical: solo do mayor, solo negras, 13 notas y 15 instrumentos, del piano de Mario al órgano del coche
+- Gnat Attack completo: 100 insectos por nivel, King Watinga con sus 20 golpes, guantes extra y los 15 trofeos secretos sin recompensa
+- Secretos de la SNES: el truco de los créditos de Noriaki Teramoto que desbloquea el botón derecho y las rotaciones de 90°, y los códigos del control del puerto 2
+- Trivia y datos curiosos (*¿Sabías que?*): el nombre ROBO PAINT, Gunpei Yokoi, K.K. Slider y la canción de Totaka, Homestar Runner, Mario Paint Composer y la vuelta de 2025 en Switch Online
 
 ## Formato
 
@@ -133,6 +147,20 @@ jq -s '.[0] * .[1]' ~/.claude/settings.json aves.json > ~/.claude/settings.json.
 >
 > ¿Sabías que? Si ganas los 4 Majors del World Circuit desbloqueas un duelo secreto contra el jefe Don J
 
+`mariopaint.json`:
+
+> Haciendo clic en la O de MARIO: la letra se convierte en bomba y revienta el título
+>
+> ¿Sabías que? La melodía tras la explosión de la O es la canción oculta de Kazumi Totaka, el mismo tema que toca K.K. Slider en Animal Crossing
+>
+> Sobresaltándose con el estornudo alérgico del Undodog en el modo silencio
+>
+> Pegándose a la sección media de Watinga y golpeando como loco
+>
+> Plinkeando melodías propias porque ninguna canción famosa sobrevive sin sostenidos
+>
+> ¿Sabías que? Mario Paint se llamó ROBO PAINT en desarrollo: por eso el robot del guardado tiene ese aire mecánico
+
 ## Repos Similares
 
 - https://github.com/AlexPl292/awesome-claude-spinners
@@ -145,6 +173,7 @@ jq -s '.[0] * .[1]' ~/.claude/settings.json aves.json > ~/.claude/settings.json.
 - *Where in the World Is Carmen Sandiego?* — Brøderbund, 1990 (versión española), por origen de los textos de `carmen.json`.
 - *SimCity* — Maxis/Nintendo, 1991 (parche de traducción al español), por origen de los textos de `simcity.json`.
 - *Super Tennis* — Nintendo, 1991, por los personajes y mecánicas de `supertennis.json`; FAQ de Jdude84 (2000) como fuente.
+- *Mario Paint* — Nintendo, 1992, por las herramientas, sellos, la música y King Watinga de `mariopaint.json`; FAQ de Brother Reed (2001) como fuente.
 - [chileanbirds-dataset](https://github.com/NinjasCL/chileanbirds-dataset) — NinjasCL, por los datos de las aves chilenas.
 
 ## Licencia
