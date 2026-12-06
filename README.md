@@ -144,4 +144,8 @@ jq -s '.[0] * .[1]' ~/.claude/settings.json aves.json > ~/.claude/settings.json.
 - *Super Tennis* — Nintendo, 1991, por los personajes y mecánicas de `supertennis.json`; FAQ de Jdude84 (2000) como fuente.
 - [chileanbirds-dataset](https://github.com/NinjasCL/chileanbirds-dataset) — NinjasCL, por los datos de las aves chilenas.
 
+## Licencia
+
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/deed.es) — dedicación al dominio público: puedes copiar, modificar, distribuir y usar estos verbos para cualquier propósito, incluso comercial, sin pedir permiso. Ver el archivo [`LICENSE`](LICENSE).
+
 Made with <i class="fa fa-heart">&#9829;</i> by <a href="http://ninjas.cl" target="_blank">Ninjas.cl</a>.
