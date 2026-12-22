@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Rebuilds .claude/settings.json with every spinner set mixed, in a new random
+# order. Extra arguments go to .claude/spinners (for example --no-shuffle).
+#
+#   bash .claude/mix.sh
+set -euo pipefail
+
+dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+bash "$dir/spinners" --mix aves carmen-sandiego mariopaint philosophy simcity supertennis "$@"

@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Builds .claude/settings.json from .claude/schema.json (the base settings)
+# merged with one or more spinner sets, .claude/spinners-<name>.json. Keys of a
+# spinner set override keys of the base and of the sets before it (shallow
+# merge); with --mix the phrases of every set are joined, without duplicates
+# (with a single set, --mix changes nothing). Needs jq.
+#
+# The phrases are written to settings.json in random order, different on each
+# run; the spinner set files are never modified. A name can be shortened to any
+# prefix that matches a single set (carmen = carmen-sandiego).
+#
+#   bash .claude/spinners                                  # list the spinner sets
+#   bash .claude/spinners philosophy                       # use one, shuffled
+#   bash .claude/spinners philosophy --no-shuffle          # keep the file's order
+#   bash .claude/spinners --mix philosophy carmen          # join several, shuffled
+#   bash .claude/spinners --mix philosophy carmen --no-shuffle   # one set after the other
+set -euo pipefail
+
+dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() {
+  echo "Usage: $0 <name> [--no-shuffle]"
+  echo "       $0 --mix <name>... [--no-shuffle]"
+  echo "Available spinner sets:"
+  for file in "$dir"/spinners-*.json; do
+    [[ -e "$file" ]] || continue
+    name="${file##*/spinners-}"
+    echo "  - ${name%.json}"
+  done
+}
+
+fail() {
+  echo "$1"
+  usage
+  exit 1
+}
+
+names=()
+files=()
+
+# Adds the set called $1, or the only one whose name starts with $1.
+add_set() {
+  local file="$dir/spinners-$1.json" matches
+  if [[ ! -f "$file" ]]; then
+    matches=("$dir/spinners-$1"*.json)
+    [[ -f "${matches[0]}" ]] || fail "Unknown spinner set '$1'."
+    [[ ${#matches[@]} -eq 1 ]] || fail "'$1' matches more than one spinner set."
+    file="${matches[0]}"
+  fi
+  files+=("$file")
+  file="${file##*/spinners-}"
+  names+=("${file%.json}")
+}
+
+if [[ $# -eq 0 ]]; then
+  usage
+  exit 0
+fi
+
+shuffle=true
+mix=false
+for arg in "$@"; do
+  case "$arg" in
+    --no-shuffle) shuffle=false ;;
+    --mix) mix=true ;;
+    -*) fail "Unknown option '$arg'." ;;
+    "") fail "The name of a spinner set cannot be empty." ;;
+    *) add_set "$arg" ;;
+  esac
+done
+
+[[ ${#names[@]} -ge 1 ]] || fail "Missing the name of a spinner set."
+[[ "$mix" == true || ${#names[@]} -eq 1 ]] || fail "Use --mix to join several spinner sets."
+
+command -v jq >/dev/null || { echo "jq is required."; exit 1; }
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+
+# Every phrase once, in the order of the files.
+verbs="$(jq -c -n 'reduce (inputs.spinnerVerbs.verbs[]) as $v ({seen: {}, out: []};
+  if .seen[$v] then . else .seen[$v] = true | .out += [$v] end) | .out[]' "${files[@]}")"
+order="in file order"
+if [[ "$shuffle" == true ]]; then
+  verbs="$(sort -R <<<"$verbs")"
+  order="shuffled"
+fi
+
+jq -s --slurpfile verbs <(echo "$verbs") 'add | .spinnerVerbs.verbs = $verbs' \
+  "$dir/schema.json" "${files[@]}" >"$tmp"
+chmod 644 "$tmp"
+mv "$tmp" "$dir/settings.json"
+
+label="$(printf ' + %s' "${names[@]}")"
+echo "✔ settings.json now uses the '${label# + }' spinners ($order)."
