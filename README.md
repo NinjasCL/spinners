@@ -2,70 +2,82 @@
 
 Colección de verbos de spinner para [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview): las frases que rotan en la terminal mientras Claude (u otro LLM) trabaja en una operación — leyendo archivos, editando código, esperando la respuesta del modelo.
 
-En lugar del eterno *Thinking…*, entérate de que la C.A.C.O. acaba de robar la máscara de Tutankamon, de que se divisó un Cóndor entre Arica y Magallanes, de que Bowser está destruyendo tu ciudad mientras el Dr. Wright te da consejos, de que Matt acaba de ganar la final sobre la arcilla de Santiago, o de que King Watinga acaba de estallar tras 20 golpes de matamoscas. Todo en español.
+En lugar del eterno *Thinking…*, entérate de que la C.A.C.O. acaba de robar la máscara de Tutankamon, de que un cóndor vuela entre Arica y Magallanes, de que Bowser aplasta el centro de tu ciudad mientras el Dr. Wright te da consejos, de que Matt acaba de ganar la final sobre la arcilla de Santiago, de que King Watinga recibió el golpe número 20 — o de que, según Sun Tzu, la excelencia suprema es vencer sin combatir. Todo en español, y todo mezclable.
 
 ## Colecciones
 
 | Archivo | Verbos | Origen |
 | --- | --- | --- |
-| [`carmen.json`](carmen.json) | 889 | Ingeniería inversa de *Where in the World Is Carmen Sandiego?* (1990), versión española |
+| [`carmen.json`](carmen.json) | 331 | Ingeniería inversa de *Where in the World Is Carmen Sandiego?* (1990), versión española |
 | [`aves.json`](aves.json) | 432 | [Dataset de aves de Chile](https://github.com/NinjasCL/chileanbirds-dataset) de NinjasCL |
-| [`simcity.json`](simcity.json) | 125 | Ingeniería inversa de *SimCity* (SNES, 1991), parche de traducción al español |
-| [`supertennis.json`](supertennis.json) | 158 | Simulación de *Super Tennis* (SNES, 1991) basada en su FAQ |
-| [`mariopaint.json`](mariopaint.json) | 160 | Simulación de *Mario Paint* (SNES, 1992) basada en su FAQ |
+| [`simcity.json`](simcity.json) | 143 | Ingeniería inversa de *SimCity* (SNES, 1991), parche de traducción al español |
+| [`supertennis.json`](supertennis.json) | 156 | Simulación de *Super Tennis* (SNES, 1991) basada en su FAQ |
+| [`mariopaint.json`](mariopaint.json) | 232 | Simulación de *Mario Paint* (SNES, 1992) basada en su FAQ |
+| [`philosophy.json`](philosophy.json) | 264 | De Buda a los Andes: budismo, yoga, Musashi, Sun Tzu, filosofía andina, Tolle, Cábala, toltecas… |
 
-**Total: 1.764 verbos** en español, listos para copiar y pegar.
+**Total: 1.558 verbos** en español, listos para copiar y pegar.
 
 ### `carmen.json`
 
-Extraído mediante ingeniería inversa del clásico *Where in the World Is Carmen Sandiego?* (Brøderbund, 1990) en su versión española. Mientras Claude piensa, tú persigues a Carmen y su banda C.A.C.O. por el mundo:
+Extraído mediante ingeniería inversa del clásico *Where in the World Is Carmen Sandiego?* (Brøderbund, 1990) en su versión española. Mientras Claude piensa, tú persigues a Carmen y su banda C.A.C.O. por el mundo, con cada verbo etiquetado `[Carmen]`:
 
-- Mensajes de la Computadora Interpol (identificación, ascensos, graduaciones)
-- Preguntas del Almanaque Interpol con sus respuestas
-- Viajes desde Santiago y alertas de robos en cada ciudad del mundo
-- Testimonios de testigos sobre las pistas del sospechoso
-- Interrogatorios, órdenes de arresto y capturas de los secuaces
-- Secretos y datos curiosos (*¿Sabías que?*): origen del nombre de Carmen, el Atlas Larousse antipiratería, la versión Enhanced de 1989 y trucos de investigación
-- Hardware MS-DOS de época: ejecutando `carmen.exe` en IBM PC/AT 286, Intel 8086/8088, 512–640 KB de RAM, EGA/CGA/Hercules, disquetes de 5,25" y 3,5", PC Speaker y Tandy 1000
+- La rutina del caso: investigar lugares, consultar el Atlas Larousse, introducir sexo, pelo, hobby y señas en la Computadora Interpol y pedir la orden de arresto, todo contra el reloj (cada acción cuesta horas)
+- La Computadora Interpol: identificación, ascensos de Novato a Primer Detective y avisos siniestros — quizá la C.A.C.O. contrató un asesino para eliminarte
+- 90 alertas de robo en 30 ciudades: la máscara de Tutankamon, el Buda de Oro, las joyas de la corona, el abominable Hombre de las Nieves…
+- Vuelos desde Santiago a las 30 ciudades del mundo, con sus horas de viaje
+- Testigos en decenas de lugares — del banco al criadero de perros — soltando la pista que delata al sospechoso
+- Expedientes de Carmen y sus secuaces: Merey LaRoc, Dazzle Annie Nonker, Nick Brunch, Katherine Drib…
+- Hardware MS-DOS de época: disquetes de 5,25", EGA/CGA/Hercules, PC Speaker, `CONFIG.SYS` y `KEYB SP` en `AUTOEXEC.BAT` para la ñ y las tildes
 
 ### `aves.json`
 
-Generado a partir del [dataset de aves de Chile](https://github.com/NinjasCL/chileanbirds-dataset) de [NinjasCL](https://github.com/NinjasCL): dos frases por cada una de las 216 aves chilenas — el avistamiento con su distribución geográfica y nombre científico, más un dato curioso de *¿Sabías que?*.
+Generado a partir del [dataset de aves de Chile](https://github.com/NinjasCL/chileanbirds-dataset) de [NinjasCL](https://github.com/NinjasCL): dos frases por cada una de las 216 aves chilenas, con cada verbo etiquetado `[Aves]` — el avistamiento con su distribución geográfica y nombre científico (*[Aves] Avistando un cóndor (Vultur gryphus) entre Arica y Magallanes*), más un dato curioso de *¿Sabías que?*.
 
 ### `simcity.json`
 
-Extraído mediante ingeniería inversa del parche IPS de traducción al español de *SimCity* (SNES, 1991). Mientras Claude piensa, tú eres el alcalde:
+Extraído mediante ingeniería inversa del parche IPS de traducción al español de *SimCity* (SNES, 1991). Mientras Claude piensa, tú eres el alcalde, con cada verbo etiquetado `[SimCity]`:
 
-- Mensajes del Dr. Wright, el asesor del juego: felicitaciones por población y consejos de planificación
-- Hitos de crecimiento: PUEBLO → CIUDAD → CAPITAL → METROPOLIS → MEGALOPOLIS
-- Alertas y noticias: crimen, contaminación, embotellamientos, impuestos, el préstamo de SimCity Ahorros y Préstamos
-- Desastres en vivo: Bowser buscando a Mario y Luigi, terremotos, tornados, accidentes aéreos, OVNIs en Las Vegas y desastres nucleares
-- Acciones de alcalde y secretos de SNES: manzanas en dona sin tráfico, los 8 escenarios (de San Francisco a Freeland), truco de los $999,999 y Menú Debug
-- Trivia y datos curiosos (*¿Sabías que?*): Miyamoto y Will Wright, Hideki Konno, Soyo Oka, el Mapa 061, el prototipo de NES y el Menú Debug descubierto en 2008
+- Del mapa 000 al 999 (y el 061, el favorito por su tierra firme), fundando la villa en enero de 1900
+- Zonificación RCI, caminos, rieles, energía, policía y bomberos, y los 28 regalos: del molino llegado de Ámsterdam a la Estatua de Mario (seguro pensaste que era tuya)
+- El Dr. Wright, asesor inspirado en Will Wright, saludando y aconsejando al nuevo alcalde
+- Hitos de crecimiento: villa → ciudad → capital → metrópolis → megalópolis con 500,000 habitantes
+- Desastres en vivo: soltar a Bowser desde el menú, apagar incendios mientras aplasta el centro y fusiones de núcleo
+- Los impuestos al 7% que mantienen contentos a los vecinos, préstamos y el presupuesto de diciembre
+- Trivia y datos curiosos (*¿Sabías que?*): Miyamoto y Will Wright, Soyo Oka, la versión de NES cancelada, el menú Debug difundido en 2009 y las perlas del parche al español, como la «taza de crimen»
 
 ### `supertennis.json`
 
-Simulación de un partido de *Super Tennis* (SNES, 1991) basada en el FAQ clásico de Jdude84. Mientras Claude piensa, tú estás en la Court Central de Santiago viendo la gran final del World Circuit sobre arcilla chilena, pero en 16 bits:
+Simulación de un partido de *Super Tennis* (SNES, 1991) basada en el FAQ clásico de Jdude84. Mientras Claude piensa, estás en la Court Central de Santiago viendo la gran final sobre arcilla chilena, pero en 16 bits, con cada verbo etiquetado `[Super Tennis]`:
 
-- La final de Santiago punto a punto: los passing shots del veterano Matt contra la derecha más potente de John, hasta el match point
-- El juez de silla, el pelotero y la Court Central: marcador en vivo, marcas revisadas en la arcilla y pelotas siempre listas
-- Todos los modos y canchas: Singles, Doubles y World Circuit viajando por Melbourne, París, Londres, Nueva York, Tokio, Nairobi, Beijing y Rio
-- Los 20 personajes jugables y los 43 rivales de 1P vs CPU: del bullet service de Mark y la consistencia de Yuka a Bart, Jose, Minami, Hiroko y Yoko
-- Jugadas de manual: topspin con X, soft hit con A, corner shots alternados, quick serve y spin con L y R
-- Secretos y datos curiosos (*¿Sabías que?*): el código del jugador perfecto, las contraseñas del torneo, el jefe secreto Don J, la escena del edificio que se cae y curiosidades de desarrollo de 1991
+- El Dream Match de Santiago punto a punto: la derecha más potente de John contra los passing shots del veterano Matt, hasta el «Match point, Matt»
+- El juez de silla cantando «Quince - cero», «Deuce», «Ventaja, Matt» y «Juego, set y partido»
+- Los golpes del manual: topspin con X, slice con A, globo con Y, voleas, efectos con L y R y saque rápido con B
+- Cemento, pasto y arcilla: el bote alto del primero, el bote bajo del segundo y la bola que frena en la tierra
+- Singles, Doubles y el World Circuit para ser número uno del mundo
+- Trivia y datos curiosos (*¿Sabías que?*): los 20 tenistas y sus 20 habilidades, el truco de Nintendo Power para editarlos, Gene Siskel llamándolo su videojuego favorito y su vuelta por Switch Online
 
 ### `mariopaint.json`
 
-Simulación de una sesión de *Mario Paint* (SNES, 1992) basada en el FAQ clásico de Brother Reed. Mientras Claude piensa, tú tienes el Super NES Mouse en la mano:
+Simulación de una sesión de *Mario Paint* (SNES, 1992) basada en el FAQ clásico de Brother Reed. Mientras Claude piensa, tienes el Super NES Mouse en la mano, con cada verbo etiquetado `[Mario Paint]`:
 
-- La pantalla de título interactiva: cada letra de MARIO PAINT con su efecto oculto, la O que explota como bomba y la canción secreta de 19 notas de Kazumi Totaka
-- La mesa de dibujo: 15 colores, 75 patrones, tres plumas, aerógrafo, pincel, plantillas, el Undodog alérgico y los 9 borradores espectaculares de pantalla completa
-- El creador de sellos: la X transparente, un Kirby nacido de una esfera naranja, Luigi saliendo del sombrero de Mario y sellos de texto en inglés y japonés
-- Animation Land: animaciones de 4, 6 o 9 fotogramas, paths de hasta 100 puntos y fondos que interactúan con la animación
-- El compositor musical: solo do mayor, solo negras, 13 notas y 15 instrumentos, del piano de Mario al órgano del coche
-- Gnat Attack completo: 100 insectos por nivel, King Watinga con sus 20 golpes, guantes extra y los 15 trofeos secretos sin recompensa
-- Secretos de la SNES: el truco de los créditos de Noriaki Teramoto que desbloquea el botón derecho y las rotaciones de 90°, y los códigos del control del puerto 2
-- Trivia y datos curiosos (*¿Sabías que?*): el nombre ROBO PAINT, Gunpei Yokoi, K.K. Slider y la canción de Totaka, Homestar Runner, Mario Paint Composer y la vuelta de 2025 en Switch Online
+- La pantalla de título interactiva: el secreto de cada letra de MARIO PAINT, la O que explota como bomba y la canción oculta de Kazumi Totaka
+- La mesa de dibujo: plumas, aerógrafo, 15 colores, 75 patrones, el pincel que rellena y el Undodog alérgico al silencio
+- Los códigos del puerto 2: botón derecho y giros de 90° para los sellos, desbloqueados durante los créditos
+- Animation Land y el compositor de 13 notas, donde ninguna canción famosa sobrevive sin sostenidos
+- Gnat Attack: matamoscas en mano, guantes extra, los 15 íconos y King Watinga cayendo al golpe número 20
+- Trivia y datos curiosos (*¿Sabías que?*): Mr. Crayon y sus 13 poses, la secuela cancelada *Mario Paint 64*, el Undodog regresando en Super Mario Maker y la guía oficial con las Tortugas Ninja
+
+### `philosophy.json`
+
+Mientras Claude piensa, tú meditas: 264 lecciones de sabiduría universal en formato «gerundio · lección», con cada verbo etiquetado `[Philosophy]`:
+
+- Budismo: las cuatro nobles verdades y el Óctuple Sendero, de dukkha al nirvana
+- El yoga de Patanjali: de los yamas al samadhi, pasando por pranayama y dharana
+- Musashi: los cinco libros del camino de la estrategia y su Dokkōdō precepto a precepto
+- Sun Tzu: *El arte de la guerra* — «Venciendo sin combatir · la excelencia suprema» — y los principios de liderazgo de Jocko Willink
+- Filosofía andina: ama sua, ama llulla, ama quella, ayni y minka, los tres mundos y la chakana
+- De la India: el Tirukkural tamil, el Bhagavad Gita, Hanuman, Ganesha y Kuan Yin
+- Eckhart Tolle y el poder del ahora, los cinco principios del Reiki, las diez sefirot de la Cábala y los acuerdos toltecas de don Miguel Ruiz
 
 ## Formato
 
@@ -82,10 +94,13 @@ Todos los archivos usan el esquema `spinnerVerbs` de Claude Code (disponible des
 
 - `mode`: `"replace"` reemplaza los verbos por defecto; `"append"` agrega los tuyos a la lista existente.
 - `verbs`: la lista de frases que rota mientras el agente trabaja.
+- Cada set etiqueta sus verbos con su colección (`[Carmen]`, `[Aves]`, `[SimCity]`, `[Super Tennis]`, `[Mario Paint]`, `[Philosophy]`), para que al mezclar varios sets siempre sepas de dónde viene cada frase.
 
 ## Uso
 
-Copia el contenido de `carmen.json` o `aves.json` dentro de tu `settings.json` de Claude Code:
+### A mano
+
+Copia el contenido del set que prefieras dentro de tu `settings.json` de Claude Code:
 
 - Global: `~/.claude/settings.json`
 - Por proyecto: `.claude/settings.json`
@@ -97,69 +112,115 @@ jq -s '.[0] * .[1]' ~/.claude/settings.json aves.json > ~/.claude/settings.json.
   && mv ~/.claude/settings.json.new ~/.claude/settings.json
 ```
 
+### Con los scripts `spinners` y `mix`
+
+El repo incluye tres piezas para armar tu `.claude/settings.json` sin copy-paste: `schema.json` (tus ajustes base), `spinners` (elige un set o mezcla varios) y `mix` (baraja todos). Necesitas [jq](https://jqlang.github.io/jq/).
+
+Copia las piezas a tu proyecto con los nombres que espera el script:
+
+```bash
+mkdir -p .claude
+cp schema.json spinners mix .claude/
+cp aves.json         .claude/spinners-aves.json
+cp carmen.json       .claude/spinners-carmen-sandiego.json
+cp mariopaint.json   .claude/spinners-mariopaint.json
+cp philosophy.json   .claude/spinners-philosophy.json
+cp simcity.json      .claude/spinners-simcity.json
+cp supertennis.json  .claude/spinners-supertennis.json
+```
+
+Y úsalo:
+
+```bash
+bash .claude/spinners                           # lista los sets disponibles
+bash .claude/spinners carmen                     # un set, barajado
+bash .claude/spinners philosophy --no-shuffle   # un set, en el orden del archivo
+bash .claude/spinners --mix philosophy carmen    # varios sets, barajados
+bash .claude/mix                                 # los seis sets, barajados
+```
+
+Detalles:
+
+- Cada corrida reescribe `.claude/settings.json` con un orden aleatorio nuevo; los archivos de sets nunca se modifican.
+- Los nombres aceptan cualquier prefijo único: `carmen` encuentra a `carmen-sandiego`.
+- `mix` mezcla los seis sets (1.558 verbos); si copiaste solo algunos, edita su lista o usa `spinners --mix` con los tuyos.
+- `schema.json` es la base que se fusiona con los sets (el del repo es un ejemplo): pon ahí tus ajustes, que las claves de un set los sobrescriben.
+
 ## Ejemplos
 
 `carmen.json`:
 
-> ¡Alerta Interpol en El Cairo (Egipto)! ¡Han robado la máscara de Tutankamon! (+2 horas)
+> Tecleando C:\CARMEN>CARMEN.EXE en un 386 con MS-DOS 3.30
 >
-> Viajando desde Santiago a Tokio, Japón (+22 horas)
+> [Carmen] ¡Alerta Interpol en El Cairo! ¡Han robado la máscara de Tutankamon! (+ 2 horas)
 >
-> Preguntando a un testigo: «El sospechoso se ha marchado en un barco que llevaba una bandera roja, blanca y negra» (+2 horas)
+> [Carmen] Volando desde Santiago (Chile) a Katmandú (Nepal) (+22 horas)
 >
-> ¡ORDEN DE ARRESTO GENERADA para Carmen Sandiego! Código Interpol [1, 0, 0, 4, 0, 1] emitido.
+> [Carmen] Testigo (playa): "Preguntó si los cocodrilos del Níger eran peligrosos para los nadadores" (+ 4 horas)
 >
-> ¿Sabías que? David Siefkin bautizó a Carmen Sandiego combinando a Carmen Miranda con un perro San Bernardo llamado Carmen
+> [Carmen] ¡Enviando a la jefa de la banda, Carmen Sandiego, a una lóbrega mazmorra!
 >
-> Ejecutando C:\CARMEN>carmen.exe en un IBM PC/AT 286 a 12 MHz con 640 KB de RAM bajo MS-DOS 3.30
+> [Carmen] Cargando KEYB SP en AUTOEXEC.BAT para teclear la ñ y las tildes
 
 `aves.json`:
 
-> ¡Se divisó Cóndor (Vultur gryphus) entre Arica y Magallanes!
+> [Aves] Avistando un cóndor (Vultur gryphus) entre Arica y Magallanes
 >
-> ¿Sabías que? El Cóndor es el ave voladora más grande y la que vuela más alto.
+> [Aves] ¿Sabías que el cóndor es una de las aves voladoras más grandes del mundo?
 >
-> ¡Se divisó Pingüino de Magallanes (Spheniscus magellanicus) entre Atacama y Magallanes!
+> [Aves] Avistando un pingüino de Magallanes (Spheniscus magellanicus) entre Atacama y Magallanes
 >
-> ¿Sabías que? El Pingüino de Magallanes bucea hasta 100 m bajo el agua.
+> [Aves] ¿Sabías que el pingüino de Magallanes bucea hasta 100 m bajo el agua?
 
 `simcity.json`:
 
-> Poniendo casas en las zonas residenciales y esperando a los primeros habitantes
+> [SimCity] ¡BOWSER ATACA! El rey de los Koopas busca a Mario y Luigi
 >
-> Dr. Wright: «¡Felicitaciones! Alcanzaste 500,000 habitantes: bienvenido a MEGALOPOLIS.»
+> [SimCity] Dr. Wright: «¡Felicidades por llegar a 30,000 personas! Ya eres un gran alcalde.»
 >
-> ¡BOWSER ATACA! El rey de los Koopas ha invadido la ciudad buscando a Mario y Luigi
+> [SimCity] Convirtiendo la metrópolis en megalópolis con 500,000 habitantes
 >
-> Recaudando impuestos municipales: una tasa del 7% mantiene contentos a los vecinos
+> [SimCity] Instalando la Estatua de Mario (seguro pensaste que era tuya)
 >
-> ¿Sabías que? Entre las 1,000 semillas (000-999), el Mapa 061 es famoso por tener más tierra firme para Megalópolis
+> [SimCity] ¿Sabías que el parche al español escribió «taza de crimen»?
 
 `supertennis.json`:
 
-> Escuchando al juez de silla anunciar «Match point, Matt» en Santiago
+> [Super Tennis] Dream Match en Santiago: Escuchando «Match point, Matt»
 >
-> Cargando un topspin con X para que la bola muerda la arcilla y suba sobre el hombro
+> [Super Tennis] Escuchando al juez de silla cantar «Juego, set y partido, Matt»
 >
-> Dominando la red con Rich, genio de la volea perfecta y coraje sin igual
+> [Super Tennis] Cargando un topspin con X
 >
-> Activando Perfect Player en Control 2 tras pulsar Select: R, R, Izq, Abajo, B, A, L, L
+> [Super Tennis] Alternando esquinas para hacer correr al rival
 >
-> ¿Sabías que? Si ganas los 4 Majors del World Circuit desbloqueas un duelo secreto contra el jefe Don J
+> [Super Tennis] Iniciando el World Circuit para ser número uno del mundo
 
 `mariopaint.json`:
 
-> Haciendo clic en la O de MARIO: la letra se convierte en bomba y revienta el título
+> [Mario Paint] Encendiendo la mecha de la O de MARIO
 >
-> ¿Sabías que? La melodía tras la explosión de la O es la canción oculta de Kazumi Totaka, el mismo tema que toca K.K. Slider en Animal Crossing
+> [Mario Paint] Escuchando la canción de Totaka tras la explosión de la O
 >
-> Sobresaltándose con el estornudo alérgico del Undodog en el modo silencio
+> [Mario Paint] Desbloqueando el botón derecho durante los créditos
 >
-> Pegándose a la sección media de Watinga y golpeando como loco
+> [Mario Paint] Dando el golpe número 20 a King Watinga
 >
-> Plinkeando melodías propias porque ninguna canción famosa sobrevive sin sostenidos
+> [Mario Paint] ¿Sabías que King Watinga es una mosca robótica?
+
+`philosophy.json`:
+
+> [Philosophy] Venciendo sin combatir · la excelencia suprema de Sun Tzu
 >
-> ¿Sabías que? Mario Paint se llamó ROBO PAINT en desarrollo: por eso el robot del guardado tiene ese aire mecánico
+> [Philosophy] Veloz como el viento, quieto como el bosque · fuego al atacar, montaña al resistir
+>
+> [Philosophy] Ama sua · no robar
+>
+> [Philosophy] Floreciendo en el barro · como el loto, pureza desde lo turbio
+>
+> [Philosophy] Habitando el ahora · el presente es lo único que existe
+>
+> [Philosophy] Siendo impecable con las palabras · primer acuerdo
 
 ## Repos Similares
 
@@ -174,6 +235,7 @@ jq -s '.[0] * .[1]' ~/.claude/settings.json aves.json > ~/.claude/settings.json.
 - *SimCity* — Maxis/Nintendo, 1991 (parche de traducción al español), por origen de los textos de `simcity.json`.
 - *Super Tennis* — Nintendo, 1991, por los personajes y mecánicas de `supertennis.json`; FAQ de Jdude84 (2000) como fuente.
 - *Mario Paint* — Nintendo, 1992, por las herramientas, sellos, la música y King Watinga de `mariopaint.json`; FAQ de Brother Reed (2001) como fuente.
+- *Philosophy* — del Buda y Patanjali a Musashi y Sun Tzu, del Tirukkural y el Bhagavad Gita a Eckhart Tolle, con la tradición andina, el Reiki, la Cábala y los acuerdos toltecas, por origen de las lecciones de `philosophy.json`.
 - [chileanbirds-dataset](https://github.com/NinjasCL/chileanbirds-dataset) — NinjasCL, por los datos de las aves chilenas.
 
 ## Licencia
